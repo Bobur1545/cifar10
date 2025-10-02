@@ -1,0 +1,63 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    text-align: center;
+    padding: 50px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    font-size: 2em;
+    color: #333;
+}
+
+form {
+    margin-bottom: 20px;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+label {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+label:hover {
+    background-color: #45a049;
+}
+
+#file-name {
+    margin-top: 20px;
+    font-size: 1.2em;
+    color: #333;
+}
+
+#uploaded-image img {
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+#prediction-result {
+    margin-top: 20px;
+    background-color: #e7f7e7;
+    padding: 15px;
+    border-radius: 5px;
+    display: inline-block;
+    font-size: 1.2em;
+    color: #333;
+}

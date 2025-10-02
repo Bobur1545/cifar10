@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>CIFAR-10 Image Classifier</h1>
+
+        <!-- Rasm yuklash formasi -->
+        <form id="image-form" method="post" enctype="multipart/form-data">
+            <label for="file">Upload an image:</label>
+            <input type="file" name="file" id="file" required>
+        </form>
+
+        <!-- Tanlangan fayl nomini ko'rsatish -->
+        <div id="file-name"></div>
+
+        <!-- Rasmni ko'rsatish -->
+        <div id="uploaded-image"></div>
+
+        <!-- Natijani ko'rsatish -->
+        <div id="prediction-result"></div>
+    </div>
+
+    <script>
+        // JavaScript kodini yuklash va rasmni ko'rsatish
+        document.getElementById('file').addEventListener('change', function(event) {
+            var formData = new FormData();
+            formData.append('file', event.target.files[0]);
+
+            // Rasmni serverga yuborish va natijani olish
+            fetch('/', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Rasmni ko'rsatish
+                var imgElement = document.createElement('img');
+                imgElement.src = data.image_path;
+                imgElement.width = 200; // Rasmning o'lchamini sozlash
+                document.getElementById('uploaded-image').innerHTML = '';
+                document.getElementById('uploaded-image').appendChild(imgElement);
+
+                // Fayl nomini ko'rsatish
+                document.getElementById('file-name').innerHTML = 'Selected File: ' + data.filename;
+
+                // Natijani ko'rsatish
+                document.getElementById('prediction-result').innerHTML = 'Predicted Class: ' + data.prediction;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        });
+    </script>
+</body>
+</html>
